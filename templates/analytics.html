@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="container mt-4">
+
+<h2>📊 Election Analytics</h2>
+
+<div class="row mt-3">
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Total Votes</h5>
+            <h2>{{ total_votes }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h5>Leading Candidate</h5>
+            <h3>
+                {% if top_candidate %}
+                    {{ top_candidate.name }}
+                {% else %}
+                    No Data
+                {% endif %}
+            </h3>
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<h4>Vote Distribution</h4>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Candidate</th>
+        <th>Votes</th>
+    </tr>
+
+    {% for c in candidates %}
+    <tr>
+        <td>{{ c.name }}</td>
+        <td>{{ c.votes }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voting Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f1f5f9;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #0d6efd, #6366f1);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .card-box {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .card-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .btn-vote {
+            border-radius: 10px;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body class="container mt-4">
+
+<div class="header">
+    🗳️ Welcome to Online Voting System
+</div>
+
+<div class="row mt-4">
+
+    {% for c in candidates %}
+
+    <div class="col-md-4 mt-3">
+
+        <div class="card card-box p-3 text-center">
+
+            <h5>{{ c.name }}</h5>
+
+            <p>Cast your vote for this candidate</p>
+
+            <a href="/vote/{{ c.id }}" class="btn btn-primary btn-vote">
+                Vote Now
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<div class="text-center mt-4">
+
+    <a href="/results" class="btn btn-success">View Results</a>
+
+</div>
+
+</body>
+</html>

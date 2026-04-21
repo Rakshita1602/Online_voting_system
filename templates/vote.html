@@ -1,0 +1,10 @@
+<h2>Vote for your candidate</h2>
+
+<form method="POST">
+    {% for c in candidates %}
+        <input type="radio" name="candidate" value="{{ c.id }}" required>
+        {{ c.name }} <br><br>
+    {% endfor %}
+
+    <button type="submit">Submit Vote</button>
+</form>
